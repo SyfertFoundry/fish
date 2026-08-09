@@ -1,0 +1,13 @@
+[Unit]
+Description=Restore WSL Windows executable interoperability for Fish NVDA support
+Documentation=https://learn.microsoft.com/windows/wsl/wsl-config
+After=local-fs.target
+ConditionVirtualization=wsl
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/fish-register-wsl-interop
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
